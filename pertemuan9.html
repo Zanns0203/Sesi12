@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 9 - Form Input & Validasi Data</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>FORM INPUT MAHASISWA</h1>
+        </div>
+    </header>
+
+    <!-- NAVIGASI TERSAMBUNG KE SEMUA HALAMAN -->
+    <nav class="topnav">
+        <a href="index.html">Biodata</a>
+        <a href="layout.html">Layout Lab</a>
+        <a href="data_mahasiswa.php">Data Mahasiswa</a>
+        <a href="pertemuan9.html" class="active">Tambah Mahasiswa</a>
+        <a href="crud-media/index.php">CRUD Media</a>
+        <a href="ajax_mahasiswa.html">API &amp; AJAX</a>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+        <section class="card">
+            <h2>Tambah Data Mahasiswa Baru</h2>
+            <p class="subtitle">Silakan isi formulir di bawah ini dengan lengkap dan benar.</p>
+
+            <div class="info-box">
+                <strong>Ketentuan Validasi:</strong>
+                <ul>
+                    <li>Semua data tidak boleh kosong (NIM, Nama, Program Studi, Email).</li>
+                    <li>Format email sederhana harus benar (harus memiliki <code>@</code> dan nama domain seperti
+                        <code>nama@domain.com</code>).
+                    </li>
+                </ul>
+            </div>
+
+            <form class="crud-form" data-crud-form action="proses_tambah.php" method="POST" novalidate>
+
+                <!-- Input NIM -->
+                <div class="form-group">
+                    <label for="nim">NIM</label>
+                    <input id="nim" name="nim" type="text" placeholder="4112755201250098" required>
+                    <small class="form-error" id="errorNim"></small>
+                </div>
+
+                <!-- Input Nama -->
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input id="nama" name="nama" type="text" placeholder="Muhammad Neizard" required>
+                    <small class="form-error" id="errorNama"></small>
+                </div>
+
+                <!-- Input Program Studi -->
+                <div class="form-group">
+                    <label for="program_studi">Program Studi</label>
+                    <input id="program_studi" name="program_studi" type="text" placeholder="Informatika" required>
+                    <small class="form-error" id="errorProdi"></small>
+                </div>
+
+                <!-- Input Email -->
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="neizard@horizon.ac.id" required>
+                    <small class="form-error" id="errorEmail"></small>
+                </div>
+
+                <!-- Tombol Submit & Reset -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Simpan Data</button>
+                    <button type="button" class="btn-batal" id="btnBatal">Batal / Reset</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Copyright &copy; 2026 — Muhammad Fauzan Putra | Web Programming 1</p>
+    </footer>
+
+    <script src="crud.js"></script>
+</body>
+
+</html>

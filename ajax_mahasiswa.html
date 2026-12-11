@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API & AJAX Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>API &amp; AJAX Mahasiswa</h1>
+            <p>Web Programming 1</p>
+        </div>
+    </header>
+
+    <nav class="topnav">
+        <a href="index.html">Biodata</a>
+        <a href="Layout.html">Layout Lab</a>
+        <a href="data_mahasiswa.php">Data Mahasiswa</a>
+        <a href="pertemuan9.html">Tambah Mahasiswa</a>
+        <a href="crud-media/index.php">CRUD Media</a>
+        <a href="ajax_mahasiswa.html" class="active">API &amp; AJAX</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <h2 id="formTitle">Tambah Mahasiswa (AJAX)</h2>
+            <p class="subtitle">Kirim dan perbarui data ke <code>api_mahasiswa.php</code> tanpa reload halaman menggunakan <code>fetch()</code>.</p>
+
+            <div id="ajaxStatus" class="info-box" style="display: none;"></div>
+
+            <form class="crud-form" id="ajaxForm" novalidate>
+                <input type="hidden" id="mahasiswaId" value="">
+
+                <div class="form-group">
+                    <label for="nim">NIM</label>
+                    <input id="nim" name="nim" type="text" placeholder="240008" required>
+                    <small class="form-error" id="errorNim"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input id="nama" name="nama" type="text" placeholder="Nama Mahasiswa" required>
+                    <small class="form-error" id="errorNama"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="program_studi">Program Studi</label>
+                    <input id="program_studi" name="program_studi" type="text" placeholder="Informatika" required>
+                    <small class="form-error" id="errorProdi"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="nama@email.com" required>
+                    <small class="form-error" id="errorEmail"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="btnSubmit">Simpan via AJAX</button>
+                    <button type="button" class="btn-batal" id="btnReset">Reset / Batal</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="crud-toolbar">
+                <button type="button" class="btn-submit" id="btnRefresh">Muat Ulang Data (GET)</button>
+                <input type="search" id="searchAjax" placeholder="Cari NIM, nama, program studi, atau email via API...">
+            </div>
+
+            <p class="table-info" id="ajaxTableInfo">Memuat data mahasiswa dari API...</p>
+
+            <table class="data-table" id="ajaxTable">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">No</th>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Program Studi</th>
+                        <th>Email</th>
+                        <th style="width: 140px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="ajaxTableBody">
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #64748b;">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card">
+            <h2>Response JSON Terbaru</h2>
+            <p class="subtitle">Output langsung dari endpoint <code>api_mahasiswa.php</code>.</p>
+            <pre id="jsonOutput" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; font-size: 12.5px; overflow-x: auto; margin: 0;">{}</pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2026 — Muhammad Fauzan Putra | Web Programming 1</p>
+    </footer>
+
+    <script src="ajax.js"></script>
+</body>
+
+</html>
